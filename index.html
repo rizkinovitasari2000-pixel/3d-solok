@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIHUT — Kunjungi SIHUT</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body { background:#f8f9fa; }
+    .topbar {
+        background:#0d4b82;
+        color:white;
+        padding:8px 20px;
+        display:flex;
+        align-items:center;
+        gap:12px;
+    }
+    .topbar-logo {
+        width:48px;
+        height:48px;
+        object-fit:contain;
+    }
+    .navbar {
+        background:white;
+        border-bottom:1px solid #e1e1e1;
+    }
+    .section-title {
+        font-weight:600;
+        font-size:22px;
+        margin-bottom:10px;
+        border-left:4px solid #0d4b82;
+        padding-left:10px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+    <img src="LOGO.png" class="topbar-logo" alt="logo">
+    <div>
+        <div style="font-weight:600;font-size:18px;">SIHUT</div>
+        <div style="font-size:13px;opacity:.9;">Sistem Informasi Kawasan Hutan Kabupaten Solok</div>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a href="beranda.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="studio/tentang.html">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="kunjungi.html">Kunjungi SIHUT</a></li>
+        <li class="nav-item"><a class="nav-link active fw-semibold" href="3D/index.html">Topografi Wilayah</a></li>
+        <li class="nav-item"><a class="nav-link" href="bantuan.html">Bantuan dan Panduan</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Visualisasi 3D Wilayah Kabupaten Solok</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<base target="_blank">
+
+<link rel="stylesheet" href="./Qgis2threejs.css">
+
+</style>
+
+<script src="./threejs/three.min.js"></script>
+<script src="./threejs/OrbitControls.js"></script>
+<script src="./threejs/ViewHelper.js"></script>
+<script src="./Qgis2threejs.js"></script>
+</head>
+
+<body>
+
+<!-- ===== VIEW 3D ===== -->
+<div id="view">
+  <div id="northarrow"></div>
+  <div id="navigation"></div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div id="custom-footer">
+  © 2026 SIHUT — Sistem Informasi Kawasan Hutan Kabupaten Solok
+</div>
+
+<!-- ===== POPUP ===== -->
+<div id="popup">
+  <div id="closebtn">&times;</div>
+  <div id="popupbar"></div>
+  <div id="popupbody">
+    <div id="popupcontent"></div>
+    <div id="queryresult"></div>
+    <div id="pageinfo"></div>
+  </div>
+</div>
+
+<div id="progress"><div id="progressbar"></div></div>
+
+<div id="toolbtns">
+  <div id="layerbtn"></div>
+  <div id="animbtn" class="hidden"></div>
+  <div id="infobtn"></div>
+</div>
+
+<div id="layerpanel">
+  <div id="layerlist"></div>
+</div>
+
+<script>
+Q3D.Config.allVisible = true;
+
+var container = document.getElementById("view"),
+    app = Q3D.application;
+
+app.init(container);
+
+app.loadSceneFile("./data/index/scene.json", function () {
+  app.start();
+});
+</script>
+
+</body>
+</html>
